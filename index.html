@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота 6: Класи та Об'єкти</title>
+    <style>
+        body { background: #0a0a0a; color: #ffffff; font-family: 'Courier New', Courier, monospace; padding: 30px; }
+        .phone-book { background: #1a1a1a; border: 2px solid #4ade80; border-radius: 15px; padding: 25px; max-width: 600px; margin: 0 auto; box-shadow: 0 0 20px rgba(74, 222, 128, 0.2); }
+        h1 { color: #4ade80; text-align: center; border-bottom: 2px solid #4ade80; padding-bottom: 10px; }
+        .abonent-card { background: #262626; border-left: 5px solid #4ade80; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .label { color: #888; font-size: 0.8rem; text-transform: uppercase; }
+        .value { color: #4ade80; font-size: 1.1rem; font-weight: bold; }
+        .icon { margin-right: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="phone-book">
+        <h1>📗 Телефонна Книга</h1>
+        <div id="display"></div>
+    </div>
+
+    <script>
+        // --- КЛАС ABONENT ---
+        class Abonent {
+            constructor(name, phone) {
+                this._name = name;
+                this._phone = phone;
+            }
+
+            // SETTER - встановлює нові дані (з валідацією)
+            set abonentData({ newName, newPhone }) {
+                if (newName) this._name = newName;
+                if (newPhone) this._phone = newPhone;
+            }
+
+            // GETTER - красиво виводить дані
+            get abonentInfo() {
+                return `Ім'я: ${this._name}, Номер: ${this._phone}`;
+            }
+        }
+
+        // Створюємо три різних юзери
+        const user1 = new Abonent("Дмитро", "+380671112233");
+        const user2 = new Abonent("Світлана", "+380504445566");
+        const user3 = new Abonent("Андрій", "+380937778899");
+
+        // Демонстрація роботи SET (змінимо номер одному з абонентів)
+        user3.abonentData = { newPhone: "+380990000000" };
+
+        // Виводимо дані на екран
+        const display = document.getElementById('display');
+        const users = [user1, user2, user3];
+
+        users.forEach(user => {
+            const info = user.abonentInfo; // Виклик геттера
+            const name = info.split(',')[0].split(': ')[1];
+            const phone = info.split(',')[1].split(': ')[1];
+
+            display.innerHTML += `
+                <div class="abonent-card">
+                    <div><span class="label">Абонент:</span> <span class="value">${name}</span></div>
+                    <div><span class="label">Телефон:</span> <span class="value">${phone}</span></div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
